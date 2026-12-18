@@ -26,7 +26,7 @@ BINGO 的驗證由開著的後台頁面負責，作弊防護由 [`firestore.rule
 | `game/state` | 遊戲鹽值 `salt`（決定卡面）、已開號碼 `drawn` |
 | `tables/{token}` | 桌號 token 對應的桌號 |
 | `seats/{桌-座}` | 綁定的使用者、標記的號碼 |
-| `users/{uid}` | 使用者綁定的座位（一支手機只能綁一個座位） |
+| `users/{uid}` | 使用者綁定的座位與入座用的桌號 token，只有本人讀得到（一支手機只能綁一個座位） |
 | `claims/{桌-座}` | 賓客送出的 BINGO，待後台驗證 |
 | `winners/{桌-座}` | 得獎紀錄與完成號次 |
 | `admins/{uid}` | 管理員名單（只能在 Firebase console 新增） |

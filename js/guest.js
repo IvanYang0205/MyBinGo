@@ -80,9 +80,10 @@ function renderPicker() {
 async function bind(k, n) {
   if (!await ask(`確認你是「${label(k)}」嗎？\n綁定後無法自行更換。`)) return;
   const b = writeBatch(db), ref = doc(db, 'seats', k);
-  if (pickerSeats.has(k)) b.update(ref, { uid, token });
-  else b.set(ref, { table, seat: n, uid, token, marks: [] });
-  b.set(doc(db, 'users', uid), { seat: k });
+  if (pickerSeats.has(k)) b.update(ref, { uid });
+  else b.set(ref, { table, seat: n, uid, marks: [] });
+  // token 只寫在自己才讀得到的 users，不放進所有人可讀的座位
+  b.set(doc(db, 'users', uid), { seat: k, token });
   try {
     await b.commit();
     showCard(k);

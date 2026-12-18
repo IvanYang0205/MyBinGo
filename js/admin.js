@@ -160,7 +160,7 @@ async function addBots(count) {
   const picked = free.slice(0, count);
   await commitInChunks(picked.map(([t, i]) => b => {
     const k = seatKey(t, i);
-    b.set(doc(db, 'seats', k), { table: t, seat: i, uid: 'bot', token: '', marks: [], bot: true });
+    b.set(doc(db, 'seats', k), { table: t, seat: i, uid: 'bot', marks: [], bot: true });
     const at = game ? completeAt(cardOf(k, game.salt), game.drawn) : 0;
     if (at) b.set(doc(db, 'winners', k), { at, ts: serverTimestamp(), bot: true });
   }));

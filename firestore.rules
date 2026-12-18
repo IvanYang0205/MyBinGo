@@ -8,8 +8,8 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && exists(docPath('admins/' + request.auth.uid)); }
     function drawn() { return get(docPath('game/state')).data.drawn; }
     function tableOfToken(token) { return get(docPath('tables/' + token)).data.table; }
-    // 本次寫入完成後，這位使用者綁定的座位
-    function mySeatAfter() { return getAfter(docPath('users/' + request.auth.uid)).data.seat; }
+    // 本次寫入完成後，這位使用者的綁定資料（座位與入座用的桌號 token）
+    function meAfter() { return getAfter(docPath('users/' + request.auth.uid)).data; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     // 管理員名單只能在 Firebase console 手動新增
@@ -31,17 +31,18 @@ service cloud.firestore {
     match /seats/{seatId} {
       allow read: if signedIn();
 
-      // 賓客首次入座：token 必須屬於該桌，且同時建立 users 對應（一支手機一個座位）
+      // 賓客首次入座：同時建立 users 對應（一支手機一個座位），其中的 token 必須屬於該桌
+      // 座位所有人都讀得到，所以 token 不能存在這裡
       allow create: if isAdmin() || (signedIn()
-        && request.resource.data.keys().hasOnly(['table', 'seat', 'uid', 'token', 'marks'])
+        && request.resource.data.keys().hasOnly(['table', 'seat', 'uid', 'marks'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.marks == []
         && request.resource.data.table is int
         && request.resource.data.seat is int
         && request.resource.data.seat >= 1 && request.resource.data.seat <= 10
         && seatId == string(request.resource.data.table) + '-' + string(request.resource.data.seat)
-        && tableOfToken(request.resource.data.token) == request.resource.data.table
-        && mySeatAfter() == seatId);
+        && meAfter().seat == seatId
+        && tableOfToken(meAfter().token) == request.resource.data.table);
 
       allow update: if isAdmin() || (signedIn() && (
         // 標記號碼：只能改自己的 marks，且只能標記已開出的號碼
@@ -53,18 +54,19 @@ service cloud.firestore {
         // 後台解除綁定後重新入座
         (resource.data.uid == null
           && request.resource.data.uid == request.auth.uid
-          && changed().hasOnly(['uid', 'token'])
-          && tableOfToken(request.resource.data.token) == resource.data.table
-          && mySeatAfter() == seatId)));
+          && changed().hasOnly(['uid'])
+          && meAfter().seat == seatId
+          && tableOfToken(meAfter().token) == resource.data.table)));
 
       allow delete: if isAdmin();
     }
 
+    // 只有本人與管理員讀得到，入座用的桌號 token 存在這裡
     match /users/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
       allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['seat'])
+        && request.resource.data.keys().hasOnly(['seat', 'token'])
         && getAfter(docPath('seats/' + request.resource.data.seat)).data.uid == uid;
       allow update, delete: if isAdmin();
     }
