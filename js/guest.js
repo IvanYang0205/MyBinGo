@@ -5,7 +5,12 @@ import {
 import { MAX, SEATS, NEED, FREE, NUDGE_MS, cardOf, doneLines, seatKey, label } from './bingo.js';
 import { toast, ask } from './ui.js';
 
-const { auth, db } = connect();
+// 行動網路上預設的串流連線會讓新號碼晚好幾秒才到，改用長輪詢；
+// 縮短每次等待的秒數，讓手機持續有往來，閒置後的推送才不會卡住
+const { auth, db } = connect(undefined, {
+  experimentalForceLongPolling: true,
+  experimentalLongPollingOptions: { timeoutSeconds: 10 }
+});
 const app = document.getElementById('app');
 const token = new URLSearchParams(location.search).get('t');
 

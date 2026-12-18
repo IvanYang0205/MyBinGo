@@ -3,7 +3,7 @@ import {
   getAuth, connectAuthEmulator, onAuthStateChanged, signInAnonymously,
   setPersistence, browserSessionPersistence
 } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { initializeFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 export {
@@ -23,10 +23,10 @@ if (!config.projectId) {
   throw new Error('firebase-config.js 未設定');
 }
 
-/** 建立 Firebase 連線；後台用獨立名稱，避免與同瀏覽器的賓客匿名登入互相覆蓋 */
-export function connect(name) {
+/** 建立 Firebase 連線；後台用獨立名稱，避免與同瀏覽器的賓客匿名登入互相覆蓋；settings 為 Firestore 連線設定 */
+export function connect(name, settings = {}) {
   const app = initializeApp(config, name);
-  const auth = getAuth(app), db = getFirestore(app);
+  const auth = getAuth(app), db = initializeFirestore(app, settings);
   if (isLocal) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
