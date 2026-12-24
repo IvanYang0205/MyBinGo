@@ -40,7 +40,7 @@ button{cursor:pointer}
   radial-gradient(circle at 30% 19%,rgba(255,255,255,.9) 0 3%,rgba(255,255,255,0) 14%),
   radial-gradient(circle closest-side,#fff 0 54%,var(--black) 57% 65%,rgba(45,42,50,0) 68%),
   linear-gradient(var(--c1) 0%,var(--c2) 26%,var(--c3) 45.5%,var(--black) 46.5% 53.5%,#fff 54.5%,#ece3d6 100%)}
-.dots i,.notice::before,.overlay .box::before{background:
+.dots i,.notice::before{background:
   radial-gradient(circle at 30% 19%,rgba(255,255,255,.9) 0 4%,rgba(255,255,255,0) 18%),
   radial-gradient(circle closest-side,#fff 0 15%,#d8cfc2 18% 21%,#fff 24% 27%,var(--black) 30% 40%,rgba(45,42,50,0) 43%),
   linear-gradient(var(--c1) 0%,var(--c2) 26%,var(--c3) 45.5%,var(--black) 46.5% 53.5%,#fff 54.5%,#ece3d6 100%)}
@@ -232,8 +232,8 @@ button{cursor:pointer}
 @keyframes spin{to{rotate:360deg}}
 .overlay.show{opacity:1;pointer-events:auto}
 .overlay .box{position:relative;text-align:center;color:#fff}
-.overlay .box::before{content:"";display:block;width:min(20vw,24vh);aspect-ratio:1;margin:0 auto 3vh;border-radius:50%;
-  border:min(.5vw,.8vh) solid var(--black);box-shadow:inset 0 -1.2vh 2vh rgba(45,42,50,.12),0 2vh 4vh rgba(0,0,0,.28)}
+.overlay .box::before{content:"";display:block;width:min(34vw,42vh);aspect-ratio:927/823;margin:0 auto 1vh;
+  background:url(../img/couple.webp) center/contain no-repeat;filter:drop-shadow(0 1.4vh 2vh rgba(0,0,0,.28))}
 .overlay h2{margin:0;font:900 clamp(56px,11vw,180px)/1.05 var(--display);color:#fff;letter-spacing:.06em;
   text-shadow:0 .05em 0 var(--red-deep),0 .1em .25em rgba(0,0,0,.25)}
 .overlay.show h2,.overlay.show .box::before{animation:pop .9s cubic-bezier(.2,1.4,.4,1)}
@@ -251,6 +251,10 @@ button{cursor:pointer}
 .notice::before{content:"";display:block;width:96px;aspect-ratio:1;margin:0 auto 22px;border-radius:50%;border:3px solid var(--black);
   box-shadow:inset 0 -7px 10px rgba(45,42,50,.10),0 10px 22px rgba(191,36,48,.28);animation:wobble 2.4s ease-in-out infinite}
 @keyframes wobble{0%,55%,100%{transform:none}65%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}85%{transform:rotate(-7deg)}93%{transform:rotate(4deg)}}
+/* 賓客看到的訊息畫面用主視覺插圖取代球 */
+.notice.hero::before{width:min(80vw,310px);aspect-ratio:927/823;margin-bottom:14px;border:0;border-radius:0;box-shadow:none;animation:none;
+  background:url(../img/couple.webp) center/contain no-repeat;filter:drop-shadow(0 8px 12px rgba(45,42,50,.18))}
+.hero-img{display:block;width:min(80%,300px);margin:22px auto 0;filter:drop-shadow(0 8px 12px rgba(45,42,50,.18))}
 .notice h1{font:900 24px var(--display);margin:8px 0}
 .notice p{color:var(--muted);line-height:1.7}
 .login{max-width:360px;margin:12vh auto 0;padding:24px;display:grid;gap:12px}

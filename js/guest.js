@@ -40,7 +40,7 @@ async function main() {
 
 /** 顯示單純的訊息畫面 */
 function notice(title, text) {
-  app.innerHTML = `<div class="notice"><p class="eyebrow">Wedding Bingo</p><h1>${title}</h1><p>${text}</p></div>`;
+  app.innerHTML = `<div class="notice hero"><p class="eyebrow">Wedding Bingo</p><h1>${title}</h1><p>${text}</p></div>`;
 }
 
 /** 取消所有即時監聽 */
@@ -78,6 +78,7 @@ function renderPicker() {
     <div class="table-name">第 ${table} 桌</div>
     <div class="seats">${seats}</div>
     <p class="hint">選定後這支手機會綁定該座位，<br>換手機請找婚禮工作人員協助。</p>
+    <img class="hero-img" src="img/couple.webp" alt="">
   </section>`;
 }
 
