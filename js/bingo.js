@@ -1,5 +1,5 @@
 // 賓果規則與卡面邏輯（賓客、後台、大螢幕共用）
-export const MAX = 50, TABLES = 20, SEATS = 10, NEED = 3, FREE = 12, NUDGE_MS = 15000;
+export const MAX = 50, TABLES = 20, SEATS = 10, NEED = 3, FREE = 12, NUDGE_MS = 5000;
 
 export const LINES = (() => {
   const r = [0, 1, 2, 3, 4], L = [];

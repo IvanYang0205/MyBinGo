@@ -160,7 +160,7 @@ function renderCard() {
     </div>
     <div class="card">${[...'BINGO'].map(c => `<div class="hd">${c}</div>`).join('')}${cells}</div>
     ${action}
-    <p class="hint">只能點選已開出的號碼；開出 15 秒還沒點的號碼會閃爍提醒。<br>連滿 ${NEED} 條線後按下 BINGO，系統會自動驗證。</p>
+    <p class="hint">只能點選已開出的號碼；開出 ${NUDGE_MS / 1000} 秒還沒點的號碼會閃爍提醒。<br>連滿 ${NEED} 條線後按下 BINGO，系統會自動驗證。</p>
     <details class="history"><summary>已開出號碼（${game.drawn.length}）</summary>
       <div class="chips">${[...game.drawn].reverse().map(n => `<span>${n}</span>`).join('') || '<em class="muted">尚未開號</em>'}</div></details>
   </section>`;
